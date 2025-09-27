@@ -19,16 +19,16 @@
 
 			if (isDarkMode) {
 				const darkImage = new Image();
-				darkImage.src = `${WEBUI_BASE_URL}/static/favicon-dark.png`;
+				darkImage.src = `${WEBUI_BASE_URL}/static/favicon-dark.svg`;
 
-				darkImage.onload = () => {
-					logo.src = `${WEBUI_BASE_URL}/static/favicon-dark.png`;
-					logo.style.filter = ''; // Ensure no inversion is applied if splash-dark.png exists
-				};
+                                darkImage.onload = () => {
+                                        logo.src = `${WEBUI_BASE_URL}/static/favicon-dark.svg`;
+                                        logo.style.filter = ''; // Ensure no inversion is applied if favicon-dark.svg exists
+                                };
 
-				darkImage.onerror = () => {
-					logo.style.filter = 'invert(1)'; // Invert image if splash-dark.png is missing
-				};
+                                darkImage.onerror = () => {
+                                        logo.style.filter = 'invert(1)'; // Invert image if favicon-dark.svg is missing
+                                };
 			}
 		}
 	}
@@ -46,7 +46,7 @@
 					<img
 						id="logo"
 						crossorigin="anonymous"
-						src="{WEBUI_BASE_URL}/static/favicon.png"
+						src="{WEBUI_BASE_URL}/static/favicon.svg"
 						class=" w-6 rounded-full"
 						alt="logo"
 					/>

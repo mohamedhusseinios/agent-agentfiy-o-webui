@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Agentify Mark (Dark)</title>
+  <desc id="desc">High contrast monochrome variant of the Agentify mark for dark mode.</desc>
+  <defs>
+    <linearGradient id="gradDark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1f2937" />
+    </linearGradient>
+    <linearGradient id="flareDark" x1="25%" y1="90%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#gradDark)" />
+  <path d="M32 9.5 8.8 54.5h12.7l4.7-9.6h20.6l4.7 9.6h12.7L32 9.5zm0 19.9 7.3 14.7H24.7L32 29.4z" fill="url(#accent)" />
+  <path d="M14.5 48.8C23 54 41 55.9 49.8 44" fill="none" stroke="url(#flareDark)" stroke-width="5" stroke-linecap="round" />
+</svg>

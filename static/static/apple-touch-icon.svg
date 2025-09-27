@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">Agentify Touch Icon</title>
+  <desc id="desc">Rounded square icon for iOS home screen shortcuts.</desc>
+  <defs>
+    <linearGradient id="touchGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c1d95" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+    <radialGradient id="touchGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+    </radialGradient>
+  </defs>
+  <rect width="180" height="180" rx="44" fill="url(#touchGradient)" />
+  <rect width="180" height="180" rx="44" fill="url(#touchGlow)" />
+  <path d="M90 32 26 148h41l16-33h54l16 33h41L90 32zm0 63 26 53H64l26-53z" fill="#f8fafc" />
+</svg>
