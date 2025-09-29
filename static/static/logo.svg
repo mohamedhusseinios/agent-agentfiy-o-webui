@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Agentify Emblem</title>
+  <desc id="desc">Gradient square with a geometric capital letter A at the centre.</desc>
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c1d95" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+    <radialGradient id="logoGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#logoGradient)" />
+  <rect width="512" height="512" rx="120" fill="url(#logoGlow)" />
+  <path
+    d="M256 80 72 432h118l43.8-90h144.2l43.8 90H520L256 80zm0 157 64.2 129H191.8L256 237z"
+    fill="#f8fafc"
+  />
+</svg>

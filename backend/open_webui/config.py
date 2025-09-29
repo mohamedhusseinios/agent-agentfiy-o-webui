@@ -36,6 +36,27 @@ from open_webui.internal.db import Base, get_db
 from open_webui.utils.redis import get_redis_connection
 
 
+def _ensure_svg_asset(target: Path, data: bytes, fallback_mime: str, width: int, height: int, title: str) -> None:
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        text = ""
+
+    if "<svg" in text.lower():
+        target.write_text(text)
+        return
+
+    encoded = base64.b64encode(data).decode("ascii")
+    target.write_text(
+        (
+            f"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {width} {height}\" role=\"img\">"
+            f"<title>{title}</title>"
+            f"<image width=\"{width}\" height=\"{height}\" href=\"data:{fallback_mime};base64,{encoded}\" />"
+            "</svg>"
+        )
+    )
+
+
 class EndpointFilter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
         return record.getMessage().find("/health") == -1
@@ -808,19 +829,19 @@ for file_path in (FRONTEND_BUILD_DIR / "static").glob("**/*"):
         except Exception as e:
             logging.error(f"An error occurred: {e}")
 
-frontend_favicon = FRONTEND_BUILD_DIR / "static" / "favicon.png"
+frontend_favicon = FRONTEND_BUILD_DIR / "static" / "favicon.svg"
 
 if frontend_favicon.exists():
     try:
-        shutil.copyfile(frontend_favicon, STATIC_DIR / "favicon.png")
+        shutil.copyfile(frontend_favicon, STATIC_DIR / "favicon.svg")
     except Exception as e:
         logging.error(f"An error occurred: {e}")
 
-frontend_splash = FRONTEND_BUILD_DIR / "static" / "splash.png"
+frontend_splash = FRONTEND_BUILD_DIR / "static" / "splash.svg"
 
 if frontend_splash.exists():
     try:
-        shutil.copyfile(frontend_splash, STATIC_DIR / "splash.png")
+        shutil.copyfile(frontend_splash, STATIC_DIR / "splash.svg")
     except Exception as e:
         logging.error(f"An error occurred: {e}")
 
@@ -853,9 +874,16 @@ if CUSTOM_NAME:
 
                 r = requests.get(url, stream=True)
                 if r.status_code == 200:
-                    with open(f"{STATIC_DIR}/favicon.png", "wb") as f:
-                        r.raw.decode_content = True
-                        shutil.copyfileobj(r.raw, f)
+                    r.raw.decode_content = True
+                    data = r.raw.read()
+                    _ensure_svg_asset(
+                        Path(STATIC_DIR / "favicon.svg"),
+                        data,
+                        r.headers.get("Content-Type", "image/png"),
+                        64,
+                        64,
+                        "Custom favicon",
+                    )
 
             if "splash" in data:
                 url = (
@@ -866,9 +894,16 @@ if CUSTOM_NAME:
 
                 r = requests.get(url, stream=True)
                 if r.status_code == 200:
-                    with open(f"{STATIC_DIR}/splash.png", "wb") as f:
-                        r.raw.decode_content = True
-                        shutil.copyfileobj(r.raw, f)
+                    r.raw.decode_content = True
+                    data = r.raw.read()
+                    _ensure_svg_asset(
+                        Path(STATIC_DIR / "splash.svg"),
+                        data,
+                        r.headers.get("Content-Type", "image/png"),
+                        960,
+                        640,
+                        "Custom splash artwork",
+                    )
 
             WEBUI_NAME = data["name"]
     except Exception as e:
@@ -1418,7 +1453,7 @@ DEFAULT_ARENA_MODEL = {
     "id": "arena-model",
     "name": "Arena Model",
     "meta": {
-        "profile_image_url": "/favicon.png",
+        "profile_image_url": "/static/favicon.svg",
         "description": "Submit your questions to anonymous AI chatbots and vote on the best response.",
         "model_ids": None,
     },

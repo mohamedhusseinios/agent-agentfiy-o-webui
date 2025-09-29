@@ -150,7 +150,7 @@
 					{:else}
 						<ProfilePreview user={message.user}>
 							<ProfileImage
-								src={message.user?.profile_image_url ?? `${WEBUI_BASE_URL}/static/favicon.png`}
+								src={message.user?.profile_image_url ?? `${WEBUI_BASE_URL}/static/favicon.svg`}
 								className={'size-8 translate-y-1 ml-0.5'}
 							/>
 						</ProfilePreview>
